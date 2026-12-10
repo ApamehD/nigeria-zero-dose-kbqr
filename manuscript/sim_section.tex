@@ -1,0 +1,21 @@
+\section{Simulation study}\label{sec:sim}
+
+The simulation reuses the design of the application in Section~\ref{sec:app}: the \Nobs{} state--round covariate vectors (intercept, mothers' secondary education and facility delivery per 10 percentage points, and two round indicators), the observed sample sizes $n_i$, and true values equal to the KBQR estimates, so $\beta_{\rm edu}=\btrueedu$, $\beta_{\rm fac}=\btruefac$ and $a=\atrue$ with $\tau=0.5$. Each replicate draws $P_i$ from the model and $y_i\sim\Bin(m_i,P_i)$. Scenario A uses $m_i=n_i/2$, as in the application. Scenarios B and C take $m_i=n_i/4$ and $m_i=2n_i$ to vary the sampling noise. Scenario D draws $\logit P_i$ from a normal law with mean $\bx_i^{\top}\bbeta$ and standard deviation \sdln, chosen so that its central 80\% matches that of the fitted Kumaraswamy law at the average covariate values, so the latent median is unchanged but the Kumaraswamy assumption is false. Scenario E keeps only the 37 states of the 2023--24 round, without the round indicators. We ran \simR{} replicates per scenario.
+
+We compare three estimators of $\bbeta$: KBQR; the Kumaraswamy median regression of \citet{mitnik2013} fitted to the observed proportions after the squeeze of \citet{smithson2006} (KwQR); and logistic regression on the effective counts (binomial GLM). For the latent proportions we compare the direct estimate $y_i/m_i$, the beta-binomial posterior mean and the KBQR posterior mean \eqref{eq:post}. Coverage uses model-based standard errors.
+
+\begin{table}[!htbp]
+\caption{\footnotesize Simulation results for the education and facility-delivery coefficients over \simR{} replicates: bias and root mean squared error (both $\times100$) and coverage (\%) of nominal 95\% Wald intervals with model-based standard errors.\label{tab:sim}}
+\centering\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Education} & \multicolumn{3}{c}{Facility delivery}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Scenario & Method & Bias & RMSE & Cover & Bias & RMSE & Cover\\
+\midrule
+\tabin{tab_sim.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{sim_text.tex}

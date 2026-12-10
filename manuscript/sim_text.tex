@@ -1,0 +1,20 @@
+
+Table~\ref{tab:sim} summarises the slope estimates. When the model holds (A, B, C and E), KBQR is close to unbiased: in A to C the absolute bias is at most \kbbiasmax{} on the scale of the table, the model-based standard errors average \kbsdrmin{} to \kbsdrmax{} times the Monte Carlo standard deviations, and the 95\% intervals cover in \kbcpmin\% to \kbcpmax\% of replicates. With 37 clusters the cluster-robust intervals are a little short (\kbcprmin\% to \kbcprmax\%), as sandwich estimators usually are in small samples.
+
+KwQR estimates the slopes about as well, but its shape parameter absorbs the sampling noise: the median estimate of $a$ is \kwamedA{} in scenario A and \kwamedB{} in B against a true \atrue{}, and comes close only when the samples are four times larger (Table~\ref{tab:simpred}). It therefore overstates how much the true proportions differ between domains. The KBQR shape estimates have medians between \kbamedmin{} and \kbamedmax{} in every scenario. The binomial GLM recovers the slopes with little bias (at most \glbiasmax{} in A to C), so under the KBQR model the mean and median slopes nearly coincide, but its weights ignore the overdispersion: its root mean squared error is larger, and its model-based standard errors are \glsdrmin{} to \glsdrmax{} times the true standard deviations, giving coverage of \glcpmin\% to \glcpmax\% (\glcprmin\% to \glcprmax\% with cluster-robust errors).
+
+Under the logit-normal latent law (D), KBQR is biased toward zero by about \kbbiaseduDrel\% for the education slope and covers in \kbcpeduD\% and \kbcpfacD\% of replicates; KwQR does slightly worse (\kwbiaseduDrel\%). For the latent proportions, the KBQR posterior mean cuts the root mean squared error of the direct estimate by \predgainA\% in A, \predgainB\% in B, \predgainC\% in C and \predgainE\% in E, and beats the beta-binomial posterior mean by \predgainbbmin\% to \predgainbbmax\% whenever the model holds; under the logit-normal law the two differ by less than 1\%.
+
+\begin{table}[!htbp]
+\caption{\footnotesize Prediction of the latent proportions over \simR{} replicates: root mean squared error ($\times100$) of the direct estimate, the beta-binomial (BB) posterior mean and the KBQR posterior mean, and the median estimate of the shape $a$ (true value \atrue) under KBQR and KwQR.\label{tab:simpred}}
+\centering\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{RMSE of $\hat P_i$} & \multicolumn{2}{c}{Median $\hat a$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Scenario & Direct & BB & KBQR & KBQR & KwQR\\
+\midrule
+\tabin{tab_simpred.tex}
+\bottomrule
+\end{tabular}
+\end{table}

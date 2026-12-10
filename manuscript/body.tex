@@ -1,0 +1,139 @@
+\section{Introduction}
+
+A zero-dose child is a child who has received no routine vaccine. These children are a priority for immunisation programmes because they mark communities that the health system does not reach at all \citep{cata2021,wonodi2023}. In Nigeria the Demographic and Health Survey (NDHS) publishes the share of children aged 12--23 months who received no vaccination for each of the 36 states and the Federal Capital Territory. The state samples are small: in the 2013, 2018 and 2023--24 rounds they hold between \nmin{} and \nmax{} children, and the DHS indicator database gives each estimate with its number of children but without a standard error. The estimates range from \pzdmin\% to \pzdmax\%, and one of them, Ekiti in 2013, is exactly zero.
+
+Beta regression models the mean of a response on the unit interval \citep{ferrari2004,jafari2020}. The Kumaraswamy distribution \citep{kumaraswamy1980,jones2009} has a closed-form quantile function, which \citet{mitnik2013} used to model the median. Later quantile regressions use other unit laws, such as the unit-Weibull \citep{mazucheli2020} and the logit Gudermannian \citep{anafo2023}, or add point masses at zero and one \citep{menezes2021}. All of them treat the response as an exactly observed proportion, which ignores two facts about survey estimates: an estimate from 50 children is much noisier than one from 300, and a zero is a likely outcome of sampling when the true proportion is small. Zeros are then squeezed into the open interval \citep{smithson2006}, and every domain gets the same weight whatever its sample size.
+
+Overdispersed binomial models start from the other end. The beta-binomial model \citep{williams1975} treats the count as binomial given a latent success probability that varies across units, so zeros and sample sizes enter naturally, and small-area work on survey proportions uses effective sample sizes in the same spirit \citep{chen2014,wakefield2020}. These models describe the mean of the latent probability. The Kumaraswamy law has also served as the mixing law of a binomial, for exact Bayesian computation \citep{andrade2020}. A model that keeps the binomial sampling layer while targeting a quantile of the latent probability, and a study of its properties, appear to be missing.
+
+We propose such a model, the Kumaraswamy--binomial quantile regression (KBQR). Section~\ref{sec:model} defines it and derives its probability mass function, moments, identifiability and the posterior law of the latent proportions. Section~\ref{sec:est} covers estimation, Sections~\ref{sec:sim} and~\ref{sec:app} give a simulation study and the application to zero-dose children, and Section~\ref{sec:disc} discusses limitations.
+
+\section{The model}\label{sec:model}
+
+\subsection{The Kumaraswamy distribution in quantile form}
+
+A random variable $P$ on $(0,1)$ has the Kumaraswamy distribution $\Kw(a,b)$, $a,b>0$, if
+\[
+F(p)=1-(1-p^{a})^{b},\qquad f(p)=ab\,p^{a-1}(1-p^{a})^{b-1},\qquad Q(u)=\{1-(1-u)^{1/b}\}^{1/a}.
+\]
+Its raw moments are $\pi_r=\E(P^r)=b\,B(1+r/a,\,b)$, with $B$ the beta function \citep{jones2009}. Fix $\tau\in(0,1)$. Solving $Q(\tau)=\mu$ for $b$ gives
+\begin{equation}\label{eq:b}
+b=b_\tau(\mu,a)=\frac{\log(1-\tau)}{\log(1-\mu^{a})},
+\end{equation}
+so $(\mu,a)$, with $\mu\in(0,1)$ the $\tau$-quantile, indexes the same family. We write $P\sim\Kw_\tau(\mu,a)$. For $\tau=0.5$ this is the median parameterisation of \citet{mitnik2013}. For a fixed median, a larger $a$ concentrates the law, as Figure~\ref{fig:law}(a) shows.
+
+\begin{lem}\label{lem:order}
+For fixed $a$ and $\tau$, $\Kw_\tau(\mu,a)$ is stochastically increasing in $\mu$, and $\pi_r$ is strictly increasing in $\mu$ for every $r>0$.
+\end{lem}
+\begin{proof}
+By \eqref{eq:b}, $b$ is strictly decreasing in $\mu$. For $p\in(0,1)$, $0<1-p^a<1$, so $(1-p^a)^{b}$ is strictly decreasing in $b$, and $F(p)$ is strictly decreasing in $\mu$. Then $\pi_r=\int_0^1 r p^{r-1}\{1-F(p)\}\,dp$ is strictly increasing in $\mu$.
+\end{proof}
+
+\subsection{The Kumaraswamy--binomial quantile regression}
+
+\begin{dfn}\label{def:kbqr}
+For domains $i=1,\dots,n$, let $y_i$ be a count of successes out of $m_i$ trials, $\bx_i\in\mathbb{R}^k$ and $\bz_i\in\mathbb{R}^q$ covariate vectors, and $\tau\in(0,1)$ fixed. The KBQR model states that the $y_i$ are independent with
+\[
+Y_i\mid P_i\sim\Bin(m_i,P_i),\qquad P_i\sim\Kw_\tau(\mu_i,a_i),\qquad \logit\mu_i=\bx_i^{\top}\bbeta,\qquad \log a_i=\bz_i^{\top}\bgamma .
+\]
+\end{dfn}
+
+Because quantiles commute with increasing maps, the model states that the $\tau$-quantile of the latent log-odds $\logit P_i$ is exactly $\bx_i^{\top}\bbeta$. With $\tau=0.5$, $\beta_j$ is the change in the median log-odds per unit of $x_j$, and $e^{\beta_j}$ multiplies the median odds. The interpretation holds whatever the skewness of $P_i$, which is the usual argument for quantile regression \citep{koenker1978}. The parameter $a_i$ governs the spread of $P_i$ around that quantile. In survey use, $P_i$ is the domain proportion, $m_i=n_i/\delta$ is Kish's effective sample size for a design effect $\delta$, and $y_i$ is the corresponding effective count \citep{kish1965,chen2014}.
+
+\begin{pro}\label{pro:pmf}
+Let $Y\mid P\sim\Bin(m,P)$ and $P\sim\Kw(a,b)$. For $y=0,\dots,m$,
+\begin{eqnarray}
+\Pr(Y=y)&=&\binom{m}{y}\sum_{k=0}^{m-y}(-1)^k\binom{m-y}{k}\,b\,B\Big(1+\frac{y+k}{a},\,b\Big)\label{eq:pmf1}\\
+&=&\binom{m}{y}\int_{-\infty}^{\infty}\expit(t)^{y}\{1-\expit(t)\}^{m-y}\,g(t)\,dt,\label{eq:pmf2}
+\end{eqnarray}
+where $g(t)=f\{\expit(t)\}\expit(t)\{1-\expit(t)\}$ is the density of $\logit P$. In particular $\Pr(Y=0)=\E(1-P)^m$ and $\Pr(Y=m)=\pi_m$ are both positive.
+\end{pro}
+\begin{proof}
+Conditioning on $P$, $\Pr(Y=y)=\binom{m}{y}\E\{P^y(1-P)^{m-y}\}$. Expanding $(1-P)^{m-y}$ by the binomial theorem and using $\E(P^{y+k})=\pi_{y+k}$ gives \eqref{eq:pmf1}. The substitution $t=\logit p$ gives \eqref{eq:pmf2}. Both end-point probabilities are expectations of functions that are positive on $(0,1)$.
+\end{proof}
+
+The finite sum \eqref{eq:pmf1} alternates in sign and loses accuracy for large $m$, so computation uses \eqref{eq:pmf2} (Section~\ref{sec:est}). The positive mass at zero is what lets the model take an observed zero as an ordinary outcome of sampling, with no squeeze and no extra point mass. Figure~\ref{fig:law}(b) shows the probability mass functions induced by the latent laws of panel (a).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_kb_law.png}
+\caption{\footnotesize (a) Kumaraswamy densities with median $0.2$ and four values of the shape $a$ (for $a=0.7$ the density is unbounded at zero). (b) The Kumaraswamy--binomial probabilities of $Y$ for $m=40$ trials and the same latent laws. A larger $a$ narrows the latent law and the spread of the counts; for $a=0.7$ the count $y=0$ is the most likely value.\label{fig:law}}
+\end{figure}
+
+\begin{pro}\label{pro:mom}
+Under Proposition~\ref{pro:pmf}, the factorial moments of order $r\le m$ are $\E\{Y(Y-1)\cdots(Y-r+1)\}=m(m-1)\cdots(m-r+1)\,\pi_r$. In particular
+\[
+\E(Y)=m\pi_1,\qquad \Var(Y)=m\pi_1(1-\pi_1)\{1+(m-1)\rho\},\qquad \rho=\frac{\pi_2-\pi_1^2}{\pi_1(1-\pi_1)}\in(0,1).
+\]
+\end{pro}
+\begin{proof}
+Given $P$, the $r$th factorial moment of a binomial is $m(m-1)\cdots(m-r+1)P^r$; take expectations. The variance follows from the first two factorial moments. Since $0<\Var(P)<\E\{P(1-P)\}+\Var(P)=\pi_1(1-\pi_1)$, $\rho\in(0,1)$.
+\end{proof}
+
+The quantity $\rho$ is the correlation between two trials in the same domain, the same overdispersion index as in the beta-binomial model. For survey data it measures how much the domain proportions vary beyond sampling noise. The proposition also shows what goes wrong when a unit-interval regression is fitted to the observed proportions $y_i/m_i$: their variance is $\Var(P_i)+\E\{P_i(1-P_i)\}/m_i$, so the fitted latent law is too wide by a term that depends on $m_i$, and the quantiles of $y_i/m_i$ drift away from those of $P_i$ by an amount that shrinks only as $m_i$ grows.
+
+\subsection{Identifiability}
+
+Let $J_\tau(\mu,a)=\partial(\pi_1,\pi_2)/\partial(\mu,a)$ be the Jacobian of the first two moments of $\Kw_\tau(\mu,a)$.
+
+\begin{pro}\label{pro:ident}
+Suppose that (A1) the matrices with rows $\bx_i^{\top}$ and $\bz_i^{\top}$ have full column rank, (A2) $m_i\ge 2$ for all $i$, and (A3) $\det J_\tau(\mu,a)\neq0$ on $(0,1)\times(0,\infty)$. Then different values of $\btheta=(\bbeta^{\top},\bgamma^{\top})^{\top}$ give different joint laws of $(Y_1,\dots,Y_n)$.
+\end{pro}
+\begin{proof}
+By Proposition~\ref{pro:mom} and (A2), the law of $Y_i$ determines $\pi_1$ and $\pi_2$ at $(\mu_i,a_i)$. We show that the map $(\mu,a)\mapsto(\pi_1,\pi_2)$ is one-to-one. Fix $c\in(0,1)$ and $a>0$. By Lemma~\ref{lem:order}, $\pi_1$ is continuous and strictly increasing in $\mu$; it tends to $0$ as $\mu\to0$ (then $b\to\infty$) and to $1$ as $\mu\to1$ (then $b\to0$). So $\pi_1(\mu,a)=c$ has exactly one root $\mu=h_c(a)$, and by the implicit function theorem $h_c$ is differentiable. Along the curve $a\mapsto(h_c(a),a)$,
+\[
+\frac{d}{da}\,\pi_2\{h_c(a),a\}=\frac{\det J_\tau\{h_c(a),a\}}{\partial\pi_1/\partial\mu},
+\]
+which by (A3) and Lemma~\ref{lem:order} is continuous and never zero, hence of one sign. So $\pi_2$ is strictly monotone along each level set of $\pi_1$, and no two points share both moments. Thus each $(\mu_i,a_i)$ is determined, hence each $\bx_i^{\top}\bbeta$ and $\bz_i^{\top}\bgamma$, and (A1) determines $\bbeta$ and $\bgamma$.
+\end{proof}
+
+Condition (A3) is hard to verify analytically. We checked it numerically on a $200\times200$ grid with $\mu\in[0.005,0.995]$ and $a\in[0.05,50]$ (log-spaced in $a$) for $\tau\in\{0.1,0.25,0.5,0.75,0.9\}$: the determinant was negative at all \jacpoints{} points for every $\tau$ (script \texttt{01\_properties.py}).
+
+\subsection{The latent proportions}
+
+Given $\btheta$, Bayes' theorem gives the conditional density of the latent proportion,
+\begin{equation}\label{eq:post}
+f(p\mid y_i)\propto p^{y_i}(1-p)^{m_i-y_i}f(p;\mu_i,a_i),\qquad
+\E(P_i^r\mid y_i)=\frac{\sum_{k}(-1)^k\binom{m_i-y_i}{k}\pi_{y_i+k+r}}{\sum_{k}(-1)^k\binom{m_i-y_i}{k}\pi_{y_i+k}},
+\end{equation}
+where the ratio follows as in \eqref{eq:pmf1}. Its mean and quantiles, evaluated at $\hat\btheta$, give smoothed estimates of the domain proportions with intervals. These combine the direct estimate $y_i/m_i$ with the fitted latent law, giving more weight to the direct estimate when $m_i$ is large.
+
+\section{Estimation and inference}\label{sec:est}
+
+The log-likelihood is $\ell(\btheta)=\sum_i\log\Pr(Y_i=y_i)$. We evaluate \eqref{eq:pmf2} with the composite trapezoidal rule on a graded grid in $t=\logit p$: spacing $0.02$ on $|t|\le15$, $0.1$ on $15<|t|\le60$ and $0.5$ on $60<|t|\le400$, \gridnodes{} nodes in all. The integrand is smooth and decays exponentially in both tails, so the rule converges quickly; against the exact sum \eqref{eq:pmf1} the largest absolute error over our test cases was \pmferr{}.
+
+The score needs no numerical differentiation. By Fisher's identity the score of observation $i$ is the conditional expectation, given $y_i$, of the score of the latent density, which the same grid evaluates. With $c=\log(1-\tau)$ and $L_i=\log(1-\mu_i^{a_i})$,
+\begin{eqnarray*}
+\frac{\partial\log f}{\partial b}=\frac1b+\log(1-p^a),&&\frac{\partial\log f}{\partial a}\Big|_{b}=\frac1a+\log p-\frac{(b-1)p^a\log p}{1-p^a},\\
+\frac{\partial b_i}{\partial\mu_i}=\frac{c\,a_i\mu_i^{a_i-1}}{L_i^2(1-\mu_i^{a_i})},&&\frac{\partial b_i}{\partial a_i}=\frac{c\,\mu_i^{a_i}\log\mu_i}{L_i^2(1-\mu_i^{a_i})},
+\end{eqnarray*}
+and, writing $\E_i$ for the expectation under \eqref{eq:post},
+\[
+\frac{\partial\ell_i}{\partial\bbeta}=\E_i\Big(\frac{\partial\log f}{\partial b}\Big)\frac{\partial b_i}{\partial\mu_i}\mu_i(1-\mu_i)\,\bx_i,\qquad
+\frac{\partial\ell_i}{\partial\bgamma}=a_i\Big\{\E_i\Big(\frac{\partial\log f}{\partial a}\Big|_{b}\Big)+\E_i\Big(\frac{\partial\log f}{\partial b}\Big)\frac{\partial b_i}{\partial a_i}\Big\}\bz_i .
+\]
+The analytic score agreed with numerical differentiation to \scoreerr{}. We maximise $\ell$ with BFGS from a least-squares fit to the empirical logits, and estimate the information matrix $\hat H$ by central differences of the score.
+
+Under (A1)--(A3), bounded covariates and $m_i$, an interior true value and a positive definite limiting information matrix, standard likelihood theory gives a consistent and asymptotically normal estimator \citep{white1982}. When domains are observed repeatedly, as states are across survey rounds, we keep the working-independence likelihood and use the cluster-robust covariance
+\[
+\hat V=\hat H^{-1}\Big(\frac{G}{G-1}\sum_{g=1}^{G}\hat s_g\hat s_g^{\top}\Big)\hat H^{-1},
+\]
+where $\hat s_g$ is the summed score of cluster $g$ \citep{liang1986}. When the marginal model is correct, the estimator stays consistent under any correlation within states, and $\hat V$ is valid as the number of clusters grows.
+
+To check the fit we use randomised quantile residuals \citep{dunn1996}, $r_i=\Phi^{-1}(u_i)$ with $u_i$ uniform between $\hat F_i(y_i-1)$ and $\hat F_i(y_i)$, which are standard normal under the model, with a half-normal envelope, a Pearson statistic calibrated by parametric bootstrap, and Moran's $I$ between neighbouring domains.
+
+\input{sim_section.tex}
+
+\input{app_section.tex}
+
+\section{Discussion and conclusions}\label{sec:disc}\input{discussion.tex}
+
+\section*{Acknowledgement}
+The authors thank the DHS Program (ICF) for the state indicator data and its public API, the Federal Ministry of Health and Social Welfare of Nigeria, the National Population Commission and ICF for conducting the 2013, 2018 and 2023--24 Nigeria Demographic and Health Surveys, and the UN Office for the Coordination of Humanitarian Affairs for the state boundaries distributed through the Humanitarian Data Exchange. The authors also thank the Department of Statistics, University of Abuja, for its support.
+
+\section*{Declarations}
+\noindent\textbf{Funding:} This research was self-sponsored by the authors and received no external funding.
+\textbf{Conflict of interest:} The authors declare no conflict of interest.
+\textbf{Data and code availability:} The state indicators come from the DHS Program API (\url{https://api.dhsprogram.com}). Code, data extracts and all numerical results are available from the corresponding author on request and will be made public at \url{https://github.com/ApamehD/nigeria-zero-dose-kbqr}.
+
+\input{references.tex}

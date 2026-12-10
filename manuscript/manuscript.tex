@@ -1,0 +1,50 @@
+\documentclass[10pt,twoside,b5paper]{article}
+\usepackage{jsm}
+\usepackage{booktabs,multirow}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\newcommand{\tabin}[1]{\@@input #1 }
+\makeatother
+\input{numbers.tex}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Kw}{\mathrm{Kw}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\bz}{\boldsymbol{z}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bgamma}{\boldsymbol{\gamma}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+
+\begin{document}
+\begin{linenumbers}
+\title{A Kumaraswamy--binomial quantile regression for survey proportions, with an application to zero-dose children in Nigeria}
+\date{}
+\author{Godswill Apameh Dongnaan\footnote{Corresponding author: {\tt apameh.dongnaan@uniabuja.edu.ng}} $^1$, Kingsley Chinedu Nwankwo$^1$\\ and Rauf Ibrahim$^1$\\
+\small $^1$Department of Statistics, Faculty of Physical Sciences,\\ \small University of Abuja, Abuja-FCT, Nigeria\\
+\small {\tt chinedu.nwankwo@uniabuja.edu.ng}, {\tt rauf.ibrahim@uniabuja.edu.ng}}
+\fancyhead[LE]{Kumaraswamy--binomial quantile regression}
+\fancyhead[RO]{Dongnaan, G.A., Nwankwo, K.C. and Ibrahim, R.}
+\maketitle
+
+\noindent\rule{\textwidth}{0.1mm}
+
+\abstract \input{abstract.tex}\\ \\
+\keyword Overdispersion; Small area estimation; Effective sample size; Identifiability; Immunisation.
+
+\ams 62J12, 62E15, 62F12, 62P10.
+
+\noindent\rule{\textwidth}{0.1mm}
+
+\input{body.tex}
+
+\end{linenumbers}
+\end{document}

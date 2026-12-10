@@ -1,0 +1,61 @@
+\section{Application: zero-dose children in Nigeria}\label{sec:app}
+
+\subsection{Data and model choice}
+
+The Nigeria Demographic and Health Surveys of 2013, 2018 and 2023--24 \citep{npc2014,npc2019,fmohsw2025} were designed to give estimates for each of the 36 states and the FCT. We took the state estimates from the DHS Program indicator API \citep{icf2026}. The response is the percentage of children aged 12--23 months who had received no vaccination, with the unweighted number $n_i$ of children behind it, for \Nobs{} state--round domains. This survey definition counts children with none of the basic vaccines; programme definitions based on the first dose of a diphtheria--tetanus--pertussis vaccine give similar but not identical groups \citep{wonodi2023}. The candidate covariates come from the same surveys: the percentages of women aged 15--49 with secondary or higher education, of recent live births delivered in a health facility, of recent mothers with four or more antenatal visits, of the population in the lowest national wealth quintile, and of women with no weekly access to newspaper, radio or television, plus an indicator for the North-East and North-West zones. In pooled surveys from 33 African countries, maternal education and antenatal care went with lower odds of zero-dose status \citep{ozigbu2022}. State boundaries and adjacency come from the national administrative boundaries on the Humanitarian Data Exchange \citep{ocha2026}. With $\delta=2$, the effective sample sizes run from \mmin{} to \mmax{}, and the only zero count is that of Ekiti in 2013.
+
+All covariates enter per 10 percentage points, with indicators for the 2018 and 2023--24 rounds. We fitted KBQR with $\tau=0.5$ for all \nscreen{} subsets of at most three of the six candidates. The candidates are strongly correlated (absolute pairwise correlations from \corrmin{} to \corrmax{}), so the data cannot separate their effects well, but the first \ntopedu{} models by AIC all contain education. The lowest AIC came from \aicbestmodel{} and the lowest BIC from \bicbestmodel{}. The model with education and facility delivery is \aicgapmain{} AIC units and \bicgapmain{} BIC units from these, and we use it as the main model because it pairs a measure of mothers' schooling with one of contact with the health services at birth. Letting $\log a$ depend on the round (likelihood-ratio statistic \LRshaperound{} on \dfshaperound{} degrees of freedom, $p=\pshaperound$) or on the northern zones (\LRshapenorth{} on \dfshapenorth{}, $p=\pshapenorth$) did not improve the fit, so the shape is common to all domains.
+
+\subsection{Results}
+
+Table~\ref{tab:app} gives the estimates. The median odds of being zero-dose were \ORedu{} times as high (95\% interval \ORloedu--\ORhiedu) for every 10 points of mothers' secondary education and \ORfac{} times as high (\ORlofac--\ORhifac) for every 10 points of facility delivery. At the same levels of both, the 2018 round did not differ from 2013 (odds ratio \ORyB, $p=\pyB$), while the median odds in 2023--24 were \ORyC{} times those of 2013 (\ORloyC--\ORhiyC). The shape estimate $\hat a=\ahat$ (\ahatlo--\ahathi) describes a wide latent law: states with the same covariates differ a good deal in their true zero-dose proportion. Figure~\ref{fig:fit} shows the fitted median and the central 80\% of this law against education in each round.
+
+\begin{table}[!htbp]
+\caption{\footnotesize Zero-dose children: estimates on the logit scale with cluster-robust standard errors in parentheses ($n=\Nobs$ state--rounds, 37 clusters). KBQR and KwQR model the median of the proportion; the beta-binomial (BB) and the binomial GLM model its mean.\label{tab:app}}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & KBQR & KwQR & BB & GLM\\
+\midrule
+\tabin{tab_app.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_fit.png}
+\caption{\footnotesize Direct estimates of the zero-dose percentage (dots, larger for larger $m_i$) against mothers' secondary education, with the KBQR median (line) and the 10th to 90th percentiles of the fitted latent law (band). Facility delivery is set to its within-round linear prediction from education.\label{fig:fit}}
+\end{figure}
+
+The four fits in Table~\ref{tab:app} agree on the signs. The KwQR slopes are close to those of KBQR in these data, but its shape, $a=\kwa$, is smaller: fitted to the observed proportions, the latent law also absorbs the sampling noise, as Proposition~\ref{pro:mom} predicts. The two mean models give smaller slopes, for example \bbbedu{} (BB) and \glbedu{} (GLM) for education. The change of target does not explain this by itself: in data simulated from the fitted KBQR model the GLM slopes were close to the median slopes (Section~\ref{sec:sim}). In these data the mean proportion responds less to education than the median does; the two median fits agree with each other, and so do the two mean fits. On likelihood, KBQR beats the beta-binomial model with the same number of parameters by \dAICbb{} AIC units, and the binomial GLM, which ignores the overdispersion, is far behind.
+
+The conclusions do not depend on the quantile modelled (Table~\ref{tab:sens}): at $\tau=0.25$ and $\tau=0.75$ every slope lies within one standard error of its value at the median, and the three fits differ in AIC by at most \aictaurange{} units. The slopes also change little over design effects from 1 to 3, while $\hat a$ rises from \deffamin{} to \deffamax{} as more of the variation is assigned to sampling.
+
+\begin{table}[!htbp]
+\caption{\footnotesize Sensitivity of the KBQR fit: estimates (cluster-robust standard errors) at three quantile levels $\tau$ with $\delta=2$, and at five design effects $\delta$ with $\tau=0.5$.\label{tab:sens}}
+\centering\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+ & Education & Facility delivery & Round 2023--24 & $\hat a$ & AIC\\
+\midrule
+\tabin{tab_sens.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The randomised quantile residuals behave as standard normal draws (Figure~\ref{fig:diag}). Over 200 randomisations the median Shapiro--Wilk $p$-value was \swp{}, and none of the \Nobs{} absolute residuals fell outside the 99-replicate half-normal envelope. The Pearson statistic was \pearson{}, with parametric-bootstrap $p=\pearsonp$. Moran's $I$ on the \nedges{} pairs of neighbouring states, with the median over 200 randomisations of the residuals, was \moranmedA{} in 2013 ($p=\moranpmedA$), \moranmedB{} in 2018 ($p=\moranpmedB$) and \moranmedC{} in 2023--24 ($p=\moranpmedC$; below 0.05 in \moranshareC\% of randomisations). In the latest round, then, neighbouring states share part of what the covariates leave unexplained. Adding the northern indicator, which gave the lowest AIC in the screening, lowers the 2023--24 statistic to \northmoranC{} ($p=\northmoranpC$); the indicator itself is imprecisely estimated (\northbnorth, standard error \northrsenorth), and the education and facility-delivery slopes become \northbedu{} (\northrseedu) and \northbfac{} (\northrsefac), so the conclusions stand. Dropping one state at a time kept the education slope between \looedumin{} and \looedumax{} and the facility-delivery slope between \loofacmin{} and \loofacmax{}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_diag.png}
+\caption{\footnotesize Randomised quantile residuals of the KBQR fit. (a) Normal quantile plot. (b) Half-normal plot of the absolute residuals with the minimum, median and maximum of 99 parametric-bootstrap replicates, each refitted.\label{fig:diag}}
+\end{figure}
+
+The posterior law \eqref{eq:post} turns the fit into state estimates. In 2023--24 the 95\% posterior intervals were \widthratio{} times as wide as the direct Wilson intervals at the median, and the largest move of a posterior mean away from the direct estimate was \maxshift{} points, in \maxshiftstate{} (Figure~\ref{fig:maps}). Ekiti in 2013, with a direct estimate of zero, receives a posterior mean of \ekitipost\% (\ekitilo--\ekitihi\%). The highest 2023--24 estimate is for \topstate{}, \toppost\% (\toplo--\tophi\%), and \ngtthirty{} states have posterior means above 30\%. The median of the fitted state medians was \medfitA\%, \medfitB\% and \medfitC\% in the three rounds. Estimates for all states and rounds are available with the code (see Declarations).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_maps.png}
+\caption{\footnotesize Zero-dose children aged 12--23 months by state, 2023--24: (a) direct survey estimate; (b) KBQR posterior mean.\label{fig:maps}}
+\end{figure}

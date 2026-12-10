@@ -1,0 +1,583 @@
+{
+ "10.1016/0022-1694(80)90036-0": {
+  "ok": true,
+  "title": "A generalized probability density function for double-bounded random processes",
+  "authors": "Kumaraswamy",
+  "year": 1980,
+  "journal": "Journal of Hydrology",
+  "cited_by": 761,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "P. Kumaraswamy"
+  ],
+  "volume": "46",
+  "issue": "1-2",
+  "page": "79-88"
+ },
+ "10.1016/j.stamet.2008.04.001": {
+  "ok": true,
+  "title": "Kumaraswamy\u2019s distribution: A beta-type distribution with some tractability advantages",
+  "authors": "Jones",
+  "year": 2009,
+  "journal": "Statistical Methodology",
+  "cited_by": 373,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "M.C. Jones"
+  ],
+  "volume": "6",
+  "issue": "1",
+  "page": "70-81"
+ },
+ "10.1007/s00362-011-0417-y": {
+  "ok": true,
+  "title": "The Kumaraswamy distribution: median-dispersion re-parameterizations for regression modeling and simulation-based estimation",
+  "authors": "Mitnik; Baek",
+  "year": 2012,
+  "journal": "Statistical Papers",
+  "cited_by": 107,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Pablo A. Mitnik",
+   "Sunyoung Baek"
+  ],
+  "volume": "54",
+  "issue": "1",
+  "page": "177-192",
+  "issue_year": 2013
+ },
+ "10.1080/0266476042000214501": {
+  "ok": true,
+  "title": "Beta Regression for Modelling Rates and Proportions",
+  "authors": "Ferrari; Cribari-Neto",
+  "year": 2004,
+  "journal": "Journal of Applied Statistics",
+  "cited_by": 2690,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Silvia Ferrari",
+   "Francisco Cribari-Neto"
+  ],
+  "volume": "31",
+  "issue": "7",
+  "page": "799-815"
+ },
+ "10.4310/sii.2017.v10.n3.a11": {
+  "ok": true,
+  "title": "A quantile parametric mixed regression model for bounded response variables",
+  "authors": "Bayes; Baz\u00e1n; de Castro",
+  "year": 2017,
+  "journal": "Statistics and Its Interface",
+  "cited_by": 52,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Cristian L. Bayes",
+   "Jorge L. Baz\u00e1n",
+   "M\u00e1rio de Castro"
+  ],
+  "volume": "10",
+  "issue": "3",
+  "page": "483-493"
+ },
+ "10.1007/s40314-021-01418-5": {
+  "ok": true,
+  "title": "On the unit Burr-XII distribution with the quantile regression modeling and applications",
+  "authors": "Korkmaz; Chesneau",
+  "year": 2021,
+  "journal": "Computational and Applied Mathematics",
+  "cited_by": 143,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Mustafa \u00c7. Korkmaz",
+   "Christophe Chesneau"
+  ],
+  "volume": "40",
+  "issue": "1",
+  "page": "29"
+ },
+ "10.3390/math10091389": {
+  "ok": true,
+  "title": "Vasicek Quantile and Mean Regression Models for Bounded Data: New Formulation, Mathematical Derivations, and Numerical Applications",
+  "authors": "Mazucheli; Alves; Korkmaz et al.",
+  "year": 2022,
+  "journal": "Mathematics",
+  "cited_by": 21,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Josmar Mazucheli",
+   "Bruna Alves",
+   "Mustafa \u00c7. Korkmaz",
+   "V\u00edctor Leiva"
+  ],
+  "volume": "10",
+  "issue": "9",
+  "page": "1389"
+ },
+ "10.1080/02664763.2019.1657813": {
+  "ok": true,
+  "title": "The unit-Weibull distribution as an alternative to the Kumaraswamy distribution for the modeling of quantiles conditional on covariates",
+  "authors": "Mazucheli; Menezes; Fernandes et al.",
+  "year": 2019,
+  "journal": "Journal of Applied Statistics",
+  "cited_by": 158,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [
+   {
+    "type": "correction",
+    "doi": "10.1080/02664763.2019.1689732",
+    "source": "publisher"
+   }
+  ],
+  "registry": "crossref",
+  "author_names": [
+   "J. Mazucheli",
+   "A. F. B. Menezes",
+   "L. B. Fernandes",
+   "R. P. de Oliveira",
+   "M. E. Ghitany"
+  ],
+  "volume": "47",
+  "issue": "6",
+  "page": "954-974",
+  "issue_year": 2020
+ },
+ "10.1007/s11222-024-10381-0": {
+  "ok": true,
+  "title": "A robust quantile regression for bounded variables based on the Kumaraswamy Rectangular distribution",
+  "authors": "Castro; Azevedo; Nobre",
+  "year": 2024,
+  "journal": "Statistics and Computing",
+  "cited_by": 14,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Matheus Castro",
+   "Caio Azevedo",
+   "Juv\u00eancio Nobre"
+  ],
+  "volume": "34",
+  "issue": "2",
+  "page": "74"
+ },
+ "10.1007/s11749-020-00700-8": {
+  "ok": true,
+  "title": "Kumaraswamy regression model with Aranda-Ordaz link function",
+  "authors": "Pumi; Rauber; Bayer",
+  "year": 2020,
+  "journal": "TEST",
+  "cited_by": 21,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Guilherme Pumi",
+   "Cristine Rauber",
+   "F\u00e1bio M. Bayer"
+  ],
+  "volume": "29",
+  "issue": "4",
+  "page": "1051-1071"
+ },
+ "10.2307/2529820": {
+  "ok": true,
+  "title": "394: The Analysis of Binary Responses from Toxicological Experiments Involving Reproduction and Teratogenicity",
+  "authors": "Williams",
+  "year": 1975,
+  "journal": "Biometrics",
+  "cited_by": 355,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "D. A. Williams"
+  ],
+  "volume": "31",
+  "issue": "4",
+  "page": "949"
+ },
+ "10.1002/sim.9005": {
+  "ok": true,
+  "title": "A new regression model for overdispersed binomial data accounting for outliers and an excess of zeros",
+  "authors": "Ascari; Migliorati",
+  "year": 2021,
+  "journal": "Statistics in Medicine",
+  "cited_by": 13,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Roberto Ascari",
+   "Sonia Migliorati"
+  ],
+  "volume": "40",
+  "issue": "17",
+  "page": "3895-3914"
+ },
+ "10.1080/10618600.1996.10474708": {
+  "ok": true,
+  "title": "Randomized Quantile Residuals",
+  "authors": "Dunn; Smyth",
+  "year": 1996,
+  "journal": "Journal of Computational and Graphical Statistics",
+  "cited_by": 1133,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Peter K. Dunn",
+   "Gordon K. Smyth"
+  ],
+  "volume": "5",
+  "issue": "3",
+  "page": "236-244"
+ },
+ "10.1037/1082-989X.11.1.54": {
+  "ok": true,
+  "title": "A better lemon squeezer? Maximum-likelihood regression with beta-distributed dependent variables.",
+  "authors": "Smithson; Verkuilen",
+  "year": 2006,
+  "journal": "Psychological Methods",
+  "cited_by": 1645,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Michael Smithson",
+   "Jay Verkuilen"
+  ],
+  "volume": "11",
+  "issue": "1",
+  "page": "54-71"
+ },
+ "10.1016/j.sste.2014.07.002": {
+  "ok": true,
+  "title": "The use of sampling weights in Bayesian hierarchical models for small area estimation",
+  "authors": "Chen; Wakefield; Lumely",
+  "year": 2014,
+  "journal": "Spatial and Spatio-temporal Epidemiology",
+  "cited_by": 63,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Cici Chen",
+   "Jon Wakefield",
+   "Thomas Lumely"
+  ],
+  "volume": "11",
+  "issue": null,
+  "page": "33-43"
+ },
+ "10.1093/biomet/73.1.13": {
+  "ok": true,
+  "title": "Longitudinal data analysis using generalized linear models",
+  "authors": "LIANG; ZEGER",
+  "year": 1986,
+  "journal": "Biometrika",
+  "cited_by": 14804,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "KUNG-YEE LIANG",
+   "SCOTT L. ZEGER"
+  ],
+  "volume": "73",
+  "issue": "1",
+  "page": "13-22"
+ },
+ "10.2307/1912526": {
+  "ok": true,
+  "title": "Maximum Likelihood Estimation of Misspecified Models",
+  "authors": "White",
+  "year": 1982,
+  "journal": "Econometrica",
+  "cited_by": 3900,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Halbert White"
+  ],
+  "volume": "50",
+  "issue": "1",
+  "page": "1"
+ },
+ "10.2307/1913267": {
+  "ok": true,
+  "title": "Identification in Parametric Models",
+  "authors": "Rothenberg",
+  "year": 1971,
+  "journal": "Econometrica",
+  "cited_by": 770,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Thomas J. Rothenberg"
+  ],
+  "volume": "39",
+  "issue": "3",
+  "page": "577"
+ },
+ "10.2307/1913643": {
+  "ok": true,
+  "title": "Regression Quantiles",
+  "authors": "Koenker; Bassett",
+  "year": 1978,
+  "journal": "Econometrica",
+  "cited_by": 13684,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Roger Koenker",
+   "Gilbert Bassett"
+  ],
+  "volume": "46",
+  "issue": "1",
+  "page": "33"
+ },
+ "10.1198/016214505000000330": {
+  "ok": true,
+  "title": "Quantiles for Counts",
+  "authors": "Machado; Silva",
+  "year": 2005,
+  "journal": "Journal of the American Statistical Association",
+  "cited_by": 272,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Jos\u00e9 A. F Machado",
+   "J. M. C. Santos Silva"
+  ],
+  "volume": "100",
+  "issue": "472",
+  "page": "1226-1237"
+ },
+ "10.1080/03610926.2019.1570266": {
+  "ok": true,
+  "title": "Properties of the beta regression model for small area estimation of proportions and application to estimation of poverty rates",
+  "authors": "Janicki",
+  "year": 2019,
+  "journal": "Communications in Statistics - Theory and Methods",
+  "cited_by": 23,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Ryan Janicki"
+  ],
+  "volume": "49",
+  "issue": "9",
+  "page": "2264-2284",
+  "issue_year": 2020
+ },
+ "10.1111/insr.12400": {
+  "ok": true,
+  "title": "Small Area Estimation for Disease Prevalence Mapping",
+  "authors": "Wakefield; Okonek; Pedersen",
+  "year": 2020,
+  "journal": "International Statistical Review",
+  "cited_by": 40,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Jonathan Wakefield",
+   "Taylor Okonek",
+   "Jon Pedersen"
+  ],
+  "volume": "88",
+  "issue": "2",
+  "page": "398-418"
+ },
+ "10.1016/j.vaccine.2021.02.072": {
+  "ok": true,
+  "title": "Zero-dose children and the immunisation cascade: Understanding immunisation pathways in low and middle-income countries",
+  "authors": "Cata-Preta; Santos; Mengistu et al.",
+  "year": 2021,
+  "journal": "Vaccine",
+  "cited_by": 136,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Bianca O. Cata-Preta",
+   "Thiago M. Santos",
+   "Tewodaj Mengistu",
+   "Daniel R. Hogan",
+   "Aluisio J.D. Barros",
+   "Cesar G. Victora"
+  ],
+  "volume": "39",
+  "issue": "32",
+  "page": "4564-4570"
+ },
+ "10.3390/vaccines11101543": {
+  "ok": true,
+  "title": "Defining the Zero Dose Child: A Comparative Analysis of Two Approaches and Their Impact on Assessing the Zero Dose Burden and Vulnerability Profiles across 82 Low- and Middle-Income Countries",
+  "authors": "Wonodi; Farrenkopf",
+  "year": 2023,
+  "journal": "Vaccines",
+  "cited_by": 44,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Chizoba Wonodi",
+   "Brooke Amara Farrenkopf"
+  ],
+  "volume": "11",
+  "issue": "10",
+  "page": "1543"
+ },
+ "10.3390/vaccines10071052": {
+  "ok": true,
+  "title": "Correlates of Zero-Dose Vaccination Status among Children Aged 12\u201359 Months in Sub-Saharan Africa: A Multilevel Analysis of Individual and Contextual Factors",
+  "authors": "Ozigbu; Olatosi; Li et al.",
+  "year": 2022,
+  "journal": "Vaccines",
+  "cited_by": 50,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Chamberline E. Ozigbu",
+   "Bankole Olatosi",
+   "Zhenlong Li",
+   "James W. Hardin",
+   "Nicole L. Hair"
+  ],
+  "volume": "10",
+  "issue": "7",
+  "page": "1052"
+ },
+ "10.1191/1471082X03st053oa": {
+  "ok": true,
+  "title": "Regression analysis of variates observed on (0, 1): percentages, proportions                 and fractions",
+  "authors": "Kieschnick; McCullough",
+  "year": 2003,
+  "journal": "Statistical Modelling",
+  "cited_by": 412,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Robert Kieschnick",
+   "B D McCullough"
+  ],
+  "volume": "3",
+  "issue": "3",
+  "page": "193-213"
+ },
+ "10.1002/bimj.202000126": {
+  "ok": true,
+  "title": "A parametric quantile regression approach for modelling zero\u2010or\u2010one inflated double bounded data",
+  "authors": "Menezes; Mazucheli; Bourguignon",
+  "year": 2021,
+  "journal": "Biometrical Journal",
+  "cited_by": 10,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "Andr\u00e9 F. B. Menezes",
+   "Josmar Mazucheli",
+   "Marcelo Bourguignon"
+  ],
+  "volume": "63",
+  "issue": "4",
+  "page": "841-858"
+ },
+ "10.1007/BF01360282": {
+  "ok": true,
+  "title": "The Jacobian matrix and global univalence of mappings",
+  "authors": "Gale; Nikaido",
+  "year": 1965,
+  "journal": "Mathematische Annalen",
+  "cited_by": 471,
+  "retracted": false,
+  "retraction_marks": [],
+  "lifted_marks": [],
+  "other_notices": [],
+  "registry": "crossref",
+  "author_names": [
+   "David Gale",
+   "Hukukane Nikaido"
+  ],
+  "volume": "159",
+  "issue": "2",
+  "page": "81-93"
+ }
+}

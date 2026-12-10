@@ -1,0 +1,92 @@
+\usepackage[all]{xy}
+\usepackage{amsmath,amsthm,amssymb,graphicx,tikz,hyperref,natbib}
+\usepackage{graphicx,hyperref,fancyhdr,amsmath,amssymb,mathrsfs,color,xspace,pdflscape}
+\hypersetup{colorlinks=true,linkcolor=red,citecolor=blue,filecolor=magneta,urlcolor=cyan}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+%\geometry{verbose,a4paper, tmargin=4cm, bmargin=3cm, lmargin=3cm, rmargin=3cm, footskip=1.5cm}
+\linespread{1.8}
+\usepackage{lineno}
+\usepackage[english]{babel}
+%\usepackage[utf8]{inputenc}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\usepackage{lipsum}
+
+\usepackage{ifthen}
+
+
+
+\usepackage{epsfig,amsthm,amsmath}
+\usepackage{fancyhdr,multicol,color,xcolor}
+
+
+
+
+
+%\oddsidemargin .0in \evensidemargin .0in \textwidth 16.5cm
+%\topmargin-3.5cm \textheight 23cm
+\oddsidemargin -.3cm \evensidemargin -.3cm \textwidth 13.2cm
+\topmargin -.8cm \textheight 19.7cm
+
+\footskip2\baselineskip
+\label{sec.sub.gdn}
+\renewcommand{\baselinestretch}{1.2}
+\newcommand{\threenumi}{\alph{a}}
+\newcommand{\threenumii}{\alph{enumii}}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\newcommand{\threenumiii}{\alpha{enumiii}}
+\newcommand{\threenumiv}{\alph{enumiv}}
+\newcommand{\threenumv}{\alph{enumv}}
+\newtheorem{Theorem}{Theorem}[section]
+\newtheorem{pro}[Theorem]{Proposition}
+\newtheorem{thm}[Theorem]{Theorem}
+\newtheorem{dfn}[Theorem]{Definition}
+\newtheorem{Pro}[Theorem]{Problem}
+\newtheorem{cor}[Theorem]{Corollary}
+\newtheorem{lem}[Theorem]{Lemma}
+\newtheorem{eg}[Theorem]{Example}
+\newtheorem{rem}[Theorem]{Remark}
+\newtheorem{alg}[Theorem]{Algorithm}
+
+
+
+\usepackage{fancyhdr}
+
+
+\renewcommand{\headrulewidth}{.01cm}
+\fancyheadoffset[RE,LO]{0\textwidth}
+\renewcommand{\headrule}{\color{black}\hrule width\headwidth  height\headrulewidth \vskip-\headrulewidth}
+
+\fancyhead[RE,LO] {\thepage}
+
+
+\newcommand{\firstpage}{
+\fancypagestyle{plain}{
+  \fancyhf{}
+ % \chead{\includegraphics[width=16.5cm,height=2.5cm]{Images/jsm.png}}
+  \vspace{2cm}
+  \renewcommand{\headrule}{\vspace{2.1cm}}%\color{blue}\hrule width16.5cm  height0.1cm \vskip-0.1cm}
+}
+
+\rule{\textwidth}{0.2mm}
+}
+
+\renewcommand{\abstract}{
+
+
+\noindent{\bf Abstract:~}
+}
+
+
+\newcommand{\keyword}{
+{\bf Keywords:}
+}
+
+\newcommand{\ams}{
+%\newline
+\noindent{\bf Mathematics Subject Classification (2010):
+}}
+
